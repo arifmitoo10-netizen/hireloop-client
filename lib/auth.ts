@@ -9,17 +9,25 @@ const mongoDbName = process.env.MONGODB_DB ?? "hireloopdb";
 const client = new MongoClient(mongoUri);
 const db = client.db(mongoDbName);
 
+const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
+// Google sign-in is only enabled once both credentials are configured.
+const socialProviders =
+    googleClientId && googleClientSecret
+        ? {
+              google: {
+                  clientId: googleClientId,
+                  clientSecret: googleClientSecret,
+              },
+          }
+        : {};
+
 export const auth = betterAuth({
-    
     emailAndPassword: {
         enabled: true,
     },
-    socialProviders: {
-        google: {
-            clientId: process.env.GOOGLE_CLIENT_ID as string,
-            clientSecret: process.env.GOOGLE_CLIENT_SECRET as string,
-        },
-    },
+    socialProviders,
     database: mongodbAdapter(db, {
         client,
     }),
