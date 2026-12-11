@@ -3,13 +3,13 @@
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { useState } from "react"
 import { Menu } from "lucide-react"
 
 import logo from "@/app/images/logo.png"
 import { Button, buttonVariants } from "@/components/ui/button"
 import {
   Sheet,
-  SheetClose,
   SheetContent,
   SheetDescription,
   SheetFooter,
@@ -34,6 +34,7 @@ function isActive(pathname: string, href: string) {
 
 export function SiteHeader() {
   const pathname = usePathname()
+  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
     <header className="relative z-50 px-4 pt-4 sm:px-6 sm:pt-6">
@@ -101,7 +102,7 @@ export function SiteHeader() {
           </div>
         </div>
 
-        <Sheet>
+        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
           <SheetTrigger
             render={
               <Button
@@ -127,6 +128,7 @@ export function SiteHeader() {
               <Link
                 href="/"
                 aria-label="HireLoop home"
+                onClick={() => setMenuOpen(false)}
                 className={cn("w-fit rounded-lg", focusRing)}
               >
                 <Image
@@ -151,58 +153,46 @@ export function SiteHeader() {
                 const active = isActive(pathname, item.href)
 
                 return (
-                  <SheetClose
+                  <Link
                     key={item.href}
-                    nativeButton={false}
-                    render={
-                      <Link
-                        href={item.href}
-                        aria-current={active ? "page" : undefined}
-                        className={cn(
-                          "rounded-lg px-3 py-3 text-base text-white/75 transition-colors hover:bg-white/5 hover:text-white",
-                          focusRing,
-                          active && "bg-white/10 font-semibold text-white"
-                        )}
-                      />
-                    }
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setMenuOpen(false)}
+                    className={cn(
+                      "rounded-lg px-3 py-3 text-base text-white/75 transition-colors hover:bg-white/5 hover:text-white",
+                      focusRing,
+                      active && "bg-white/10 font-semibold text-white"
+                    )}
                   >
                     {item.label}
-                  </SheetClose>
+                  </Link>
                 )
               })}
             </nav>
 
             <SheetFooter className="mt-auto gap-3 border-t border-white/10 p-4">
-              <SheetClose
-                nativeButton={false}
-                render={
-                  <Link
-                    href="/login"
-                    className={cn(
-                      buttonVariants({ variant: "ghost", size: "lg" }),
-                      "h-11 w-full rounded-xl text-base font-semibold text-[#8b85ff] hover:bg-white/5 hover:text-[#b3aeff]",
-                      focusRing
-                    )}
-                  />
-                }
+              <Link
+                href="/login"
+                onClick={() => setMenuOpen(false)}
+                className={cn(
+                  buttonVariants({ variant: "ghost", size: "lg" }),
+                  "h-11 w-full rounded-xl text-base font-semibold text-[#8b85ff] hover:bg-white/5 hover:text-[#b3aeff]",
+                  focusRing
+                )}
               >
                 Sign In
-              </SheetClose>
-              <SheetClose
-                nativeButton={false}
-                render={
-                  <Link
-                    href="/register"
-                    className={cn(
-                      buttonVariants({ size: "lg" }),
-                      "h-11 w-full rounded-xl bg-[#5c53fe] text-base font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-[#6a62ff]",
-                      focusRing
-                    )}
-                  />
-                }
+              </Link>
+              <Link
+                href="/register"
+                onClick={() => setMenuOpen(false)}
+                className={cn(
+                  buttonVariants({ size: "lg" }),
+                  "h-11 w-full rounded-xl bg-[#5c53fe] text-base font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.2)] hover:bg-[#6a62ff]",
+                  focusRing
+                )}
               >
                 Get Started
-              </SheetClose>
+              </Link>
             </SheetFooter>
           </SheetContent>
         </Sheet>
