@@ -1,4 +1,10 @@
-import { Geist, Geist_Mono, Manrope, Plus_Jakarta_Sans } from "next/font/google"
+import {
+  Geist,
+  Geist_Mono,
+  Instrument_Sans,
+  Manrope,
+  Plus_Jakarta_Sans,
+} from "next/font/google"
 
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
@@ -21,6 +27,11 @@ const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta-face",
 })
 
+const instrument = Instrument_Sans({
+  subsets: ["latin"],
+  variable: "--font-instrument-face",
+})
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -30,7 +41,15 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, manrope.variable, jakarta.variable, "font-sans", geist.variable)}
+      className={cn(
+        "antialiased",
+        fontMono.variable,
+        manrope.variable,
+        jakarta.variable,
+        instrument.variable,
+        "font-sans",
+        geist.variable
+      )}
     >
       <body>
         <ThemeProvider>{children}</ThemeProvider>
