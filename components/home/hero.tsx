@@ -38,18 +38,21 @@ export function Hero() {
           width={1180}
           height={731}
           priority
-          className="absolute top-[420px] left-1/2 w-[1180px] max-w-none -translate-x-1/2 opacity-60 blur-[1px] select-none"
+          className="absolute top-[430px] left-1/2 w-[1180px] max-w-none -translate-x-1/2 opacity-60 blur-[1px] select-none sm:top-[538px]"
         />
         <div className="absolute top-[780px] left-1/2 h-[900px] w-[1500px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(92,83,254,0.24),transparent)] blur-[80px]" />
         <div className="absolute inset-x-0 bottom-0 h-64 bg-linear-to-t from-[#010103] to-transparent" />
       </div>
 
       <div className="relative mx-auto w-full max-w-[784px] px-4 pt-24 sm:px-6 sm:pt-32 lg:pt-44">
-        <div className="flex items-center justify-center gap-3 sm:gap-4">
+        <div className="flex items-center justify-center">
           <span className="hidden h-px w-16 bg-linear-to-r from-transparent to-white/25 sm:block" />
-          <div className="inline-flex h-11 items-center gap-2.5 rounded-full border border-white/10 bg-linear-to-r from-[#474747] to-[#010102] px-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] sm:h-12 sm:gap-3 sm:px-5">
-            <Sparkles className="size-4 shrink-0 text-[#a9a3ff]" aria-hidden />
-            <span className="font-mono text-xs text-white/90 sm:text-sm lg:text-base">
+          <div className="inline-flex h-11 items-center gap-2.5 rounded-full border border-white/10 bg-linear-to-r from-[#474747] to-[#010102] px-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] sm:h-12 sm:gap-3 sm:px-5 lg:h-[50px] lg:gap-4 lg:px-6">
+            <Sparkles
+              className="size-4 shrink-0 text-[#a9a3ff] sm:size-5 lg:size-6"
+              aria-hidden
+            />
+            <span className="font-mono text-sm text-white/90 sm:text-base lg:text-xl">
               50,000+ new jobs this month
             </span>
           </div>
@@ -85,7 +88,7 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto mt-32 w-full max-w-[1320px] px-4 sm:mt-48 sm:px-6 lg:mt-[358px]">
-        <p className="mx-auto max-w-[600px] text-center font-heading text-2xl leading-[1.3] font-medium text-white/70 sm:text-3xl lg:text-[40px]">
+        <p className="mx-auto max-w-[600px] text-center font-instrument text-2xl leading-[1.3] font-medium text-white/70 sm:text-3xl lg:text-[40px]">
           Assisting over 15,000 job seekers find their dream positions.
         </p>
 
