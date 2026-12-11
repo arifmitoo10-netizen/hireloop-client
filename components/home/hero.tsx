@@ -44,7 +44,7 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-64 bg-linear-to-t from-[#010103] to-transparent" />
       </div>
 
-      <div className="relative mx-auto w-full max-w-[784px] px-4 pt-24 sm:px-6 sm:pt-32 lg:pt-44">
+      <div className="relative mx-auto w-full max-w-[832px] px-4 pt-24 sm:px-6 sm:pt-32 lg:pt-44">
         <div className="flex items-center justify-center">
           <span className="hidden h-px w-16 bg-linear-to-r from-transparent to-white/25 sm:block" />
           <div className="inline-flex h-11 items-center gap-2.5 rounded-full border border-white/10 bg-linear-to-r from-[#474747] to-[#010102] px-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] sm:h-12 sm:gap-3 sm:px-5 lg:h-[50px] lg:gap-4 lg:px-6">
@@ -60,10 +60,10 @@ export function Hero() {
         </div>
 
         <div className="mt-8 flex flex-col items-center gap-4 text-center">
-          <h1 className="font-heading text-[40px] leading-[1.12] font-bold tracking-[-0.03em] text-balance text-white sm:text-5xl lg:text-[56px] lg:leading-[1.15]">
+          <h1 className="font-heading text-[40px] leading-[1.12] font-bold tracking-[-0.02em] text-balance text-white sm:text-5xl lg:text-[56px] lg:leading-[1.15]">
             Find Your Dream Job Today
           </h1>
-          <p className="max-w-[784px] text-base leading-relaxed text-white/70 sm:text-lg lg:text-xl">
+          <p className="max-w-[784px] font-heading text-base leading-relaxed text-white/70 sm:text-lg lg:text-xl">
             HireLoop connects top talent with world-class companies. Browse
             thousands of curated opportunities and land your next role — faster.
           </p>
@@ -72,13 +72,15 @@ export function Hero() {
         <HeroSearch />
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-3">
-          <span className="text-sm text-white/70">Trending Position</span>
+          <span className="font-heading text-sm text-white/70">
+            Trending Position
+          </span>
           <div className="flex flex-wrap items-center justify-center gap-2">
             {trendingPositions.map((position) => (
               <Link
                 key={position}
                 href={`/jobs?q=${encodeURIComponent(position)}`}
-                className="rounded-full border border-white/10 bg-[#1a1a1b] px-3 py-1.5 text-sm text-white transition-colors hover:border-white/20 hover:bg-[#242427] focus-visible:ring-2 focus-visible:ring-[#7c75ff]/70 focus-visible:outline-none"
+                className="rounded-full border border-white/10 bg-[#1a1a1b] px-3 py-1.5 font-heading text-sm text-white transition-colors hover:border-white/20 hover:bg-[#242427] focus-visible:ring-2 focus-visible:ring-[#7c75ff]/70 focus-visible:outline-none"
               >
                 {position}
               </Link>
@@ -87,8 +89,8 @@ export function Hero() {
         </div>
       </div>
 
-      <div className="relative mx-auto mt-32 w-full max-w-[1320px] px-4 sm:mt-48 sm:px-6 lg:mt-[358px]">
-        <p className="mx-auto max-w-[600px] text-center font-instrument text-2xl leading-[1.3] font-medium text-white/70 sm:text-3xl lg:text-[40px]">
+      <div className="relative mx-auto mt-32 w-full max-w-[1368px] px-4 sm:mt-48 sm:px-6 lg:mt-[358px]">
+        <p className="mx-auto max-w-[600px] text-center font-instrument text-2xl leading-[1.3] font-medium tracking-[-1px] text-white/70 sm:text-3xl lg:text-[40px]">
           Assisting over 15,000 job seekers find their dream positions.
         </p>
 
